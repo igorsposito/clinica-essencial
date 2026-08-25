@@ -1,6 +1,6 @@
 .section {
   padding: 5rem 1.5rem;
-  background-color: var(--bg-main);
+  background-color: var(--bg-primary);
 }
 
 .container {
@@ -18,7 +18,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--accent-lime);
+  color: var(--accent-lime-hover);
   margin-bottom: 0.5rem;
   display: block;
 }
@@ -30,91 +30,184 @@
   color: var(--primary-teal);
 }
 
-.grid {
+/* Grid de 2 colunas com alinhamento de altura */
+.contentGrid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
-.card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 2.25rem;
+@media (min-width: 992px) {
+  .contentGrid {
+    grid-template-columns: 1fr 1.25fr;
+    align-items: stretch;
+  }
+}
+
+/* Lista empilhada na esquerda */
+.unitsList {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  justify-content: space-between;
 }
 
-.card:hover {
-  transform: translateY(-4px);
+.unitCard {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md, 16px);
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.unitCard:hover {
   border-color: var(--primary-teal);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+}
+
+.unitCardActive {
+  border-color: var(--primary-teal);
+  background-color: var(--bg-secondary);
   box-shadow: var(--shadow-md);
 }
 
-.unitBadge {
+.badge {
+  display: inline-block;
   align-self: flex-start;
-  background-color: var(--primary-teal-light);
-  color: var(--primary-teal);
-  padding: 0.35rem 0.85rem;
-  border-radius: 50px;
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  background-color: rgba(13, 110, 110, 0.1);
+  color: var(--primary-teal);
+  margin-bottom: 0.75rem;
 }
 
 .unitName {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 800;
   color: var(--primary-teal);
-  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
 }
 
-.infoList {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.infoItem {
+.infoRow {
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  font-size: 0.95rem;
-  color: var(--text-muted);
+  font-size: 0.88rem;
+  color: var(--text-color, #475569);
+  margin-bottom: 0.6rem;
   line-height: 1.4;
 }
 
-.icon {
+.infoIcon {
+  width: 18px;
+  height: 18px;
   color: var(--primary-teal);
   flex-shrink: 0;
   margin-top: 2px;
 }
 
-.actionBtn {
-  margin-top: 0.5rem;
-  display: inline-flex;
+.whatsappBtn {
+  margin-top: 1rem;
+  width: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
   background-color: var(--primary-teal);
-  color: var(--text-light);
-  padding: 0.8rem 1.25rem;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 0.95rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md, 10px);
+  text-decoration: none;
   transition: all 0.2s ease;
 }
 
-.actionBtn:hover {
-  background-color: var(--primary-teal-dark);
+.whatsappBtn:hover {
+  background-color: var(--accent-lime-hover, #25D366);
+  color: #0f172a;
 }
 
-@media (max-width: 768px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
+/* === MOLDURA E ESTRUTURA DO MAPA (DIREITA) === */
+.mapFrame {
+  background-color: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md, 16px);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 420px;
+}
+
+.mapHeader {
+  display: flex;
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 0.75rem;
+}
+
+.mapHeaderTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary-teal);
+}
+
+.mapHeaderIcon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-lime-hover);
+}
+
+.mapWrapper {
+  width: 100%;
+  flex: 1;
+  border-radius: calc(var(--radius-md, 16px) - 6px);
+  overflow: hidden;
+  position: relative;
+}
+
+.mapIframe {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+}
+
+/* Botão Verde de Traçar Rota na parte inferior */
+.routeBtn {
+  margin-top: 1rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--primary-teal);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-md, 10px);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.routeBtn:hover {
+  background-color: var(--accent-lime-hover, #25D366);
+  color: #0f172a;
 }
